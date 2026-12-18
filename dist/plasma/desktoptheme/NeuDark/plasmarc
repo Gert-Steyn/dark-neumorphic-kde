@@ -1,0 +1,14 @@
+[Wallpaper]
+defaultWallpaperTheme=NeuDark
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=false
+
+[ContrastEffect]
+enabled=false
+
+[BlurBehindEffect]
+enabled=false

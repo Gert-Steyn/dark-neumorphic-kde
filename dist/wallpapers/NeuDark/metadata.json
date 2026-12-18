@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Neu Dark contributors"
+            }
+        ],
+        "Id": "NeuDark",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Neu Dark"
+    }
+}

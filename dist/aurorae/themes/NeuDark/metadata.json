@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Neu Dark contributors"
+            }
+        ],
+        "Description": "Dark neumorphic window decoration",
+        "Id": "NeuDark",
+        "License": "GPL-2.0-or-later",
+        "Name": "Neu Dark",
+        "Version": "1.0"
+    }
+}

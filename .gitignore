@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Local renders from tools/ (curated images live in screenshots/)
+preview/

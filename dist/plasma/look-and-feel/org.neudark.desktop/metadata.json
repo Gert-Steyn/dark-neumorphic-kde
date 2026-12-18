@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Neu Dark contributors"
+            }
+        ],
+        "Category": "",
+        "Description": "Dark neumorphic soft UI: one charcoal material, magenta-violet-blue accents",
+        "Id": "org.neudark.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Neu Dark",
+        "Version": "1.0",
+        "Website": ""
+    },
+    "X-Plasma-APIVersion": "2"
+}

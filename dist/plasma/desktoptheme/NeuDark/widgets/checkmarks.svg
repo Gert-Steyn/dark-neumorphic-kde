@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28" height="64" viewBox="0 0 28 64">
+<defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="16" y1="0" x2="0" y2="16"><stop offset="0" stop-color="#dc5cff" stop-opacity="1"/><stop offset="0.5" stop-color="#8b52ff" stop-opacity="1"/><stop offset="1" stop-color="#2a6bff" stop-opacity="1"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="16" y1="28" x2="0" y2="44"><stop offset="0" stop-color="#dc5cff" stop-opacity="1"/><stop offset="0.5" stop-color="#8b52ff" stop-opacity="1"/><stop offset="1" stop-color="#2a6bff" stop-opacity="1"/></linearGradient></defs>
+<g id="checkbox"><rect x="0.0" y="0.0" width="16" height="16" fill="none"/><path d="M3.5,8.5 L6.8,11.8 L12.8,4.6" fill="none" stroke="url(#g1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="radiobutton"><rect x="0.0" y="28.0" width="16" height="16" fill="none"/><circle cx="8.0" cy="36.0" r="4" fill="url(#g2)"/></g>
+<rect id="hint-stretch-borders" x="0" y="56" width="4" height="4" fill="none"/>
+</svg>
