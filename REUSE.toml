@@ -1,0 +1,23 @@
+# Licensing of this repository, in the REUSE format (https://reuse.software).
+# Code, theme SVGs, scripts and documentation: GPL-2.0-or-later.
+# Wallpaper, screenshots and the global-theme preview images: CC-BY-SA-4.0.
+version = 1
+SPDX-PackageName = "dark-neumorphic-kde"
+SPDX-PackageSupplier = "Gert Steyn"
+SPDX-PackageDownloadLocation = "https://github.com/Gert-Steyn/dark-neumorphic-kde"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Gert Steyn"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = [
+    "dist/wallpapers/**",
+    "dist/plasma/look-and-feel/org.neudark.desktop/contents/previews/**",
+    "screenshots/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Gert Steyn"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

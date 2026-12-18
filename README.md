@@ -192,3 +192,18 @@ The `neu/svg.py` file draws each surface one time and cuts it into these nine pa
 The shapes are vector polygons, thus the edges stay sharp at all scales.
 The shadows are blurred images at three times the size, in the SVG files.
 Each shadow has a hole below its surface, because Plasma sometimes draws the shadow above the surface.
+
+## License
+
+Copyright (C) 2026 Gert Steyn.
+
+The code, the theme files and the documentation have the GNU General Public License, version 2 or a later version (`GPL-2.0-or-later`).
+You can share and change them under the terms of that license.
+The full text is in [LICENSE](LICENSE).
+
+The wallpaper, the screenshots and the global theme preview images have the Creative Commons Attribution-ShareAlike 4.0 license (`CC-BY-SA-4.0`).
+The full text is in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt).
+
+The [REUSE.toml](REUSE.toml) file shows the license of each file.
+
+This software has no warranty. For more information, read the GPL.
