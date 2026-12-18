@@ -7,8 +7,10 @@ pieces; states are normal / focused (hover) / pressed / toggled / disabled. Fram
 """
 from __future__ import annotations
 
+import math
+
 from . import tokens as T
-from .svg import (Frame, Grad, Layer, RGrad, Shadow, SvgDoc, accent_grad, ellipse_poly, f, inset_layers,
+from .svg import (POSITIONS, Frame, Grad, Layer, RGrad, Shadow, SvgDoc, accent_grad, ellipse_poly, f, inset_layers,
                   raised_layers, raised_shadows, ring_layer, roundrect_poly, shadow_extent)
 
 STATES = ("normal", "focused", "pressed", "toggled", "disabled")
@@ -127,14 +129,26 @@ def build_svg():
         "disabled": lambda W, H: [],
     })
 
-    # popups: raised card + soft shadow; symmetric depth for Kvantum's menu_shadow_depth
+    # popups: raised card + soft shadow. Kvantum's convention for translucent popups:
+    #   <element>-normal-*       the card alone (used when there is no compositor)
+    #   <element>-shadow-*       card edge + shadow, frame.<side> + <popup>_shadow_depth thick
+    #   <element>-shadow-hint-*  how much of each -shadow piece is shadow (as a fraction of its size)
+    # Without the -shadow pieces Kvantum falls back to its built-in theme's grey shadow box.
     def popup(element, rr, kk, size):
+        def shadows(W, H):
+            return raised_shadows(W, H, rr, size=size) + [Shadow((0, 0, W, H), rr, blur=2, spread=0.5, alpha=0.45)]
         probe = Frame(k=kk, L=48)
-        sh = raised_shadows(probe.W, probe.H, rr, size=size) + [Shadow((0, 0, probe.W, probe.H), rr, blur=2, spread=0.5, alpha=0.45)]
-        depth = max(shadow_extent(sh))
-        kv.frame(element, kk, {"normal": lambda W, H: raised_layers(W, H, rr)}, pad=(depth,) * 4,
-                 shadows=lambda W, H: raised_shadows(W, H, rr, size=size) + [Shadow((0, 0, W, H), rr, blur=2, spread=0.5, alpha=0.45)],
-                 L=48)
+        depth = int(math.ceil(max(shadow_extent(shadows(probe.W, probe.H)))))
+        kv.frame(element, kk, {"normal": lambda W, H: raised_layers(W, H, rr)}, L=48)
+        fr = Frame(k=kk, L=48, pad=(depth,) * 4)
+        fr.layers = raised_layers(fr.W, fr.H, rr)
+        fr.shadows = shadows(fr.W, fr.H)
+        fr.emit(doc, f"{element}-shadow", style="kvantum", positions=[p for p in POSITIONS if p != "center"])
+        piece = kk + depth
+        _, oy = doc.place(4 * piece, piece)
+        for i, side in enumerate(("left", "top", "right", "bottom")):
+            w, h = (depth, piece) if side in ("left", "right") else (piece, depth)
+            doc.hint(f"{element}-shadow-hint-{side}", i * piece, oy, w, h)
         return depth
 
     menu_depth = popup("menu", 10, 10, 0.35)
@@ -307,7 +321,7 @@ spread_progressbar=true
 composite=true
 menu_shadow_depth={menu_depth}
 tooltip_shadow_depth={tip_depth}
-spread_menuitems=true
+spread_menuitems=false
 splitter_width=6
 scroll_width=10
 scroll_min_extent=40
